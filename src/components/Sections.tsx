@@ -1,3 +1,4 @@
+"use client";
 import { ArrowRight, ArrowUpRight, Check, Globe, Smartphone, Code2, Layers, Cpu, PenTool, Plug, Mail, MessageCircle, Megaphone } from "lucide-react";
 import { useApp } from "./Providers";
 import { products } from "@/data/products";
