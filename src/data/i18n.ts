@@ -1,4 +1,6 @@
 const fr = {
+  stack: { label: "Technologies que nous utilisons" },
+  teaser: { title: "Nous transformons vos idées en solutions numériques modernes et professionnelles." },
   nav: { products: "Produits", services: "Services", approach: "Approche", founder: "Fondateur", contact: "Contact" },
   cta: { contact: "Nous contacter", discover: "Découvrir nos produits", whatsapp: "Écrire sur WhatsApp", email: "Envoyer un email", channel: "Rejoindre la chaîne", visit: "Voir le produit", portfolio: "Voir le portfolio" },
   a11y: { theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp", menu: "Menu", close: "Fermer" },
@@ -79,6 +81,8 @@ const fr = {
 export type Dict = typeof fr;
 
 const en: Dict = {
+  stack: { label: "Technologies we use" },
+  teaser: { title: "We turn your ideas into modern, professional digital solutions." },
   nav: { products: "Products", services: "Services", approach: "Approach", founder: "Founder", contact: "Contact" },
   cta: { contact: "Contact us", discover: "Discover our products", whatsapp: "Message on WhatsApp", email: "Send an email", channel: "Join the channel", visit: "View the product", portfolio: "View the portfolio" },
   a11y: { theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp", menu: "Menu", close: "Close" },
