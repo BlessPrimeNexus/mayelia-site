@@ -35,6 +35,15 @@ export function Hero() {
             <div><dd>{h.s2}</dd><dt>{h.s2l}</dt></div>
             <div><dd className="stats__word">{h.s3}</dd><dt>{h.s3l}</dt></div>
           </dl>
+
+          <div className="rail" aria-label={t.products.kicker}>
+            {products.map((p) => (
+              <a key={p.slug} href="#products" className="rail__item">
+                <img src={p.icon} alt="" width={56} height={56} />
+                <span>{p.name}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="orbit-stage" aria-hidden="true">
@@ -52,6 +61,27 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+export function Pillars() {
+  const { t } = useApp();
+  const items = [
+    { icon: Globe, t: t.pillars.a, d: t.pillars.ad },
+    { icon: Code2, t: t.pillars.b, d: t.pillars.bd },
+    { icon: Layers, t: t.pillars.c, d: t.pillars.cd },
+  ];
+  return (
+    <div className="container">
+      <ul className="pillars">
+        {items.map(({ icon: Icon, t: title, d }) => (
+          <li key={title} className="pillar">
+            <span className="icon-tile"><Icon size={20} /></span>
+            <div><b>{title}</b><span>{d}</span></div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -348,5 +378,21 @@ export function Footer() {
         <a href="/confidentialite">{t.footer.privacy}</a>
       </div>
     </footer>
+  );
+}
+
+export function CtaBand() {
+  const { t } = useApp();
+  return (
+    <section className="cta-band">
+      <div className="container cta-band__in">
+        <h2 className="h2">{t.cta.band.title}</h2>
+        <p className="lead">{t.cta.band.text}</p>
+        <div className="btn-row">
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--primary"><MessageCircle size={18} />{t.cta.whatsapp}</a>
+          <a href={`mailto:${site.email}`} className="btn btn--onnavy"><Mail size={18} />{t.cta.email}</a>
+        </div>
+      </div>
+    </section>
   );
 }
