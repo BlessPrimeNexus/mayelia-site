@@ -3,7 +3,17 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useApp } from "./Providers";
 
-const KEY = "bd-cookies";
+// Nouvelle clé : le comptage des visites demande un accord, même à ceux qui avaient fermé l'ancienne bannière.
+const KEY = "bd-cookies-v2";
+
+// Compteur de visites (sans cookie ni identifiant), chargé seulement après accord.
+function countVisits() {
+  if (document.getElementById("bdm")) return;
+  const script = document.createElement("script");
+  script.id = "bdm";
+  script.src = "https://blessdev.xiven.online/m.js";
+  document.body.appendChild(script);
+}
 
 export function CookieBanner() {
   const { t } = useApp();
@@ -11,11 +21,16 @@ export function CookieBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    try { if (!localStorage.getItem(KEY)) setShow(true); } catch { setShow(false); }
+    try {
+      const choice = localStorage.getItem(KEY);
+      if (!choice) setShow(true);
+      else if (choice === "accepted") countVisits();
+    } catch { setShow(false); }
   }, []);
 
   const answer = (value: "accepted" | "refused") => {
     try { localStorage.setItem(KEY, value); } catch {}
+    if (value === "accepted") countVisits();
     setShow(false);
   };
 
