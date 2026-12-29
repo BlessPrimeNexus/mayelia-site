@@ -190,7 +190,7 @@ h1, h2, h3, b { color: var(--ink); }
 .book__meta > img { flex: none; width: 44px; height: 44px; border-radius: 12px; }
 .book__meta b { display: block; font-size: 19px; letter-spacing: -0.015em; }
 .book__meta > span > span { display: block; font-size: 14px; line-height: 1.5; }
-.book__meta .status { margin-top: 6px; }
+.book__meta .status { display: inline-flex; margin-top: 6px; }
 
 /* Fiche application */
 .app-hero { background: var(--app); color: #fff; padding-top: 20px; }
