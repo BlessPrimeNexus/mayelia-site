@@ -21,22 +21,6 @@ export function Providers({ children }: { children: ReactNode }) {
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
-  // Ancres (#projects, #contact…) : défilement doux uniquement sur la page d'accueil.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest('a[href^="#"]') as HTMLAnchorElement | null;
-      if (!a) return;
-      const id = a.getAttribute("href")!.slice(1);
-      const el = id === "top" ? document.body : document.getElementById(id);
-      if (!el) return;
-      e.preventDefault();
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", `#${id}`);
-    };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, []);
-
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
     try { localStorage.setItem("bd-lang", l); } catch {}

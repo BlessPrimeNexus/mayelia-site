@@ -28,17 +28,15 @@ Entreprise du groupe : **Bless Prime Nexus**.
 
 ## Structure du site
 
-| Section | Contenu |
-|---|---|
-| Accueil | Présentation, chiffres clés, logo animé |
-| Présentation | Qui nous sommes |
-| Produits | Bibliothèque d'applications, avec lien vers le portfolio de chaque produit |
-| Services | Applications mobiles, sites web, logiciels, solutions sur mesure, API |
-| Approche | Trois principes : outils pratiques, faciles à prendre en main, pensés pour le quotidien |
-| Écosystème | Blessing Lusakumunu → Bless Prime Nexus → MAYELIA TECHNOLOGIES |
-| Fondateur | Présentation de Blessing Lusakumunu |
-| Méthode | Écoute, conception, développement, lancement |
-| Contact | Email, WhatsApp, chaîne WhatsApp, réseaux sociaux |
+| Page | Adresse | Contenu |
+|---|---|---|
+| Accueil | `/` | Vitrine des applications, bibliothèque, services, entreprise |
+| Produits | `/produits` | Catalogue avec filtres (disponibles, en développement) |
+| Fiche application | `/produits/<slug>` | Présentation, captures, fonctionnalités |
+| Services | `/services` | Services, déroulement d'un projet, technologies |
+| Entreprise | `/entreprise` | Présentation, principes, fondateur, écosystème |
+| Contact | `/contact` | Message préparé pour WhatsApp ou e-mail, contacts directs |
+| Confidentialité | `/confidentialite` | Réglages enregistrés et mesure d'audience |
 
 ## Démarrage
 
@@ -53,13 +51,14 @@ npm run build        # build de production
 | Pour modifier… | Fichier |
 |---|---|
 | Identité, contacts, réseaux, URL du site | `src/data/site.ts` |
-| Liste des produits et leurs liens | `src/data/products.ts` |
+| Applications (fiches, captures, liens) | `src/data/products.ts` |
 | Textes français et anglais | `src/data/i18n.ts` |
 | Logo | `public/brand/logo-512.png` |
 | Photo du fondateur | `public/images/founder.jpg` |
-| Icônes des produits | `public/apps/<slug>.png` |
+| Icônes des applications | `public/apps/<slug>.png` |
+| Captures des applications | `public/shots/` |
 
-Un produit avec un `url` affiche automatiquement le statut **Disponible**, sinon **En développement**.
+Une application avec `available: true` s'affiche **Disponible**, sinon **En développement**.
 
 ## Droits d'auteur
 

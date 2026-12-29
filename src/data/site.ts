@@ -6,9 +6,10 @@ export const site = {
   founderTitle: "Founder, CEO & Chief Software Engineer",
   group: "Bless Prime Nexus",
   slogan: "INTELLIGENCE • INNOVATION • ENGINEERING",
-  url: "https://mayelia-technologies.vercel.app", // à remplacer par le domaine final
+  url: "https://mayelia-site.vercel.app", // à remplacer par le domaine final
   email: "blessinglusakumunu1@gmail.com",
   whatsapp: "https://wa.me/243802506198",
+  whatsappDisplay: "+243 802 506 198",
   whatsappChannelUrl: "https://whatsapp.com/channel/0029Vb78ycrInlqYocbYLX0P",
   portfolioUrl: "https://blessdev.xiven.online",
   social: {

@@ -39,8 +39,8 @@ export function CookieBanner() {
     <div className="cookie" role="dialog" aria-label={c.learn}>
       <p>{c.text}</p>
       <div className="cookie__row">
-        <button className="btn btn--primary" onClick={() => answer("accepted")}>{c.accept}</button>
-        <button className="btn btn--ghost" onClick={() => answer("refused")}>{c.refuse}</button>
+        <button className="btn btn--primary btn--small" onClick={() => answer("accepted")}>{c.accept}</button>
+        <button className="btn btn--quiet btn--small" onClick={() => answer("refused")}>{c.refuse}</button>
         <Link href="/confidentialite" className="more">{c.learn}</Link>
       </div>
     </div>

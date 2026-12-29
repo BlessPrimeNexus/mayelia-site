@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Sections";
+import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { CookieBanner } from "@/components/CookieBanner";
 import { site } from "@/data/site";
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font", display: "swap" });
 
 const description = "MAYELIA TECHNOLOGIES conçoit et développe des applications mobiles, des sites web, des logiciels et des solutions technologiques sur mesure. Une bibliothèque d'applications utiles, simples et soignées. Made in DR Congo.";
 
@@ -36,7 +35,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: "MAYELIA TECHNOLOGIES", description, images: ["/brand/logo-512.png"] },
 };
 
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f8ff" }, { media: "(prefers-color-scheme: dark)", color: "#050a24" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#090d1f" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const themeScript = `try{var t=localStorage.getItem('bd-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 
@@ -50,15 +49,16 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
+    <html lang="fr" suppressHydrationWarning className={font.variable}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body id="top">
+      <body>
         <Providers>
+          <a href="#contenu" className="skip">Aller au contenu</a>
           <Header />
-          {children}
+          <main id="contenu">{children}</main>
           <Footer />
           <WhatsAppFab />
           <CookieBanner />
