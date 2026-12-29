@@ -7,9 +7,10 @@ export type Product = {
   shots: { src: string; alt: L }[];
   link?: { url: string; label: L };
   portfolio?: boolean; // une fiche existe aussi sur le portfolio du fondateur
+  hidden?: boolean; // masquée partout sur le site (comme sur le portfolio)
 };
 
-export const products: Product[] = [
+const catalogue: Product[] = [
   {
     "slug": "medi-reminder",
     "name": "Medi Reminder",
@@ -410,6 +411,7 @@ export const products: Product[] = [
   },
   {
     "slug": "formexa",
+    "hidden": true,
     "name": "Formexa",
     "icon": "/apps/formexa.png",
     "color": "#0d4a63",
@@ -956,5 +958,7 @@ export const products: Product[] = [
     "portfolio": true
   }
 ];
+
+export const products = catalogue.filter((p) => !p.hidden);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
